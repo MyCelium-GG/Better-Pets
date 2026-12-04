@@ -7,6 +7,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
+import my.celium.org.command.Arguments;
 
 import my.celium.org.command.CommandHelper;
 import my.celium.org.config.ConfigStrings;
@@ -38,7 +39,7 @@ public final class BetterPetsCommand {
     private static final my.celium.org.translation.ModLang L = BetterPetsMod.LANG;
     private static final int OP = 2;
 
-    private static final SuggestionProvider<CommandSourceStack> SETTINGS = (context, builder) -> {
+    private static final SuggestionProvider<CommandSourceStack> SETTINGS = Arguments.suggest((asker, context, builder) -> {
         String typed = builder.getRemainingLowerCase();
         for (ConfigValue<?> value : BetterPetsMod.config.values()) {
             String path = ConfigStrings.pathOf(value);
@@ -47,9 +48,9 @@ public final class BetterPetsCommand {
             }
         }
         return builder.buildFuture();
-    };
+    });
 
-    private static final SuggestionProvider<CommandSourceStack> VALUES = (context, builder) -> {
+    private static final SuggestionProvider<CommandSourceStack> VALUES = Arguments.suggest((asker, context, builder) -> {
         ConfigValue<?> value = ConfigStrings.find(BetterPetsMod.config, StringArgumentType.getString(context, "setting"));
         if (value instanceof ConfigValue.BooleanValue) {
             builder.suggest("true").suggest("false");
@@ -57,7 +58,7 @@ public final class BetterPetsCommand {
             builder.suggest(ConfigStrings.valueToString(value));
         }
         return builder.buildFuture();
-    };
+    });
 
     private BetterPetsCommand() {
     }
@@ -68,17 +69,17 @@ public final class BetterPetsCommand {
                 .then(Commands.literal("menu").executes(BetterPetsCommand::menu))
                 .then(Commands.literal("settings").executes(BetterPetsCommand::settings))
                 .then(Commands.literal("set")
-                        .requires(source -> CommandHelper.permission(source, OP))
-                        .then(Commands.argument("setting", StringArgumentType.word()).suggests(SETTINGS)
-                                .then(Commands.argument("value", StringArgumentType.greedyString()).suggests(VALUES)
+                        .requires(CommandHelper.requires(OP))
+                        .then(Commands.argument("setting", Arguments.word()).suggests(SETTINGS)
+                                .then(Commands.argument("value", Arguments.greedyString()).suggests(VALUES)
                                         .executes(BetterPetsCommand::set))))
                 .then(Commands.literal("reset")
-                        .requires(source -> CommandHelper.permission(source, OP))
+                        .requires(CommandHelper.requires(OP))
                         .then(Commands.literal("all").executes(BetterPetsCommand::resetAll))
-                        .then(Commands.argument("setting", StringArgumentType.word()).suggests(SETTINGS)
+                        .then(Commands.argument("setting", Arguments.word()).suggests(SETTINGS)
                                 .executes(BetterPetsCommand::reset)))
                 .then(Commands.literal("reload")
-                        .requires(source -> CommandHelper.permission(source, OP))
+                        .requires(CommandHelper.requires(OP))
                         .executes(BetterPetsCommand::reload)));
     }
 

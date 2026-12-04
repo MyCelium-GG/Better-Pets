@@ -1,5 +1,6 @@
 package my.celium.org.betterpets;
 
+import my.celium.org.betterpets.compat.Compat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -188,7 +189,7 @@ abstract class PetGui extends ChestMenu {
     /** A pane without a tooltip. */
     private static ItemStack filler() {
         ItemStack pane = new ItemStack(pane("black"));
-        pane.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(true, TooltipDisplay.DEFAULT.hiddenComponents()));
+        pane.set(DataComponents.TOOLTIP_DISPLAY, Compat.hiddenTooltip(TooltipDisplay.DEFAULT.hiddenComponents()));
         return pane;
     }
 }

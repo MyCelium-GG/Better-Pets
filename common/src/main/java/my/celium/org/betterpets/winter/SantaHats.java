@@ -1,5 +1,6 @@
 package my.celium.org.betterpets.winter;
 
+import my.celium.org.betterpets.compat.Compat;
 import my.celium.org.betterpets.BetterPetsMod;
 import my.celium.org.betterpets.PetStats;
 import my.celium.org.betterpets.PetTracker;
@@ -55,7 +56,7 @@ public final class SantaHats {
             if (!player.getAbilities().instabuild) {
                 player.getMainHandItem().shrink(1);
             }
-            target.level().playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.WOOL_PLACE,
+            target.level().playSound(null, target.getX(), target.getY(), target.getZ(), Compat.woolPlace(),
                     SoundSource.NEUTRAL, 0.8f, 1.4f);
             PetStats.count("hat_on");
             Winter.lookChanged(target);
@@ -73,7 +74,7 @@ public final class SantaHats {
         if (!player.getInventory().add(hat) && player.level() instanceof ServerLevel level) {
             player.spawnAtLocation(level, hat);
         }
-        pet.level().playSound(null, pet.getX(), pet.getY(), pet.getZ(), SoundEvents.WOOL_BREAK, SoundSource.NEUTRAL,
+        pet.level().playSound(null, pet.getX(), pet.getY(), pet.getZ(), Compat.woolBreak(), SoundSource.NEUTRAL,
                 0.8f, 1.4f);
         Winter.lookChanged(pet);
         return true;

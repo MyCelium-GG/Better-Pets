@@ -1,5 +1,6 @@
 package my.celium.org.betterpets.client;
 
+import my.celium.org.betterpets.compat.ClientCompat;
 import java.io.InputStream;
 import java.io.Reader;
 import java.io.Writer;
@@ -12,7 +13,6 @@ import java.util.Properties;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
 
 /**
@@ -90,7 +90,7 @@ public enum BookStyle {
             caps(image);
             paw(image);
             Identifier id = Identifier.fromNamespaceAndPath("betterpets", "pet_book/" + name().toLowerCase());
-            mc.getTextureManager().register(id, new DynamicTexture(() -> "Better Pets book " + label, image));
+            ClientCompat.registerImage(id, "Better Pets book " + label, image);
             return id;
         } catch (Exception e) {
             LogUtils.getLogger().warn("Better Pets could not make the {} book cover, using the vanilla book", label, e);

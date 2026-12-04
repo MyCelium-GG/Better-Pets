@@ -10,6 +10,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
+import my.celium.org.command.Arguments;
 
 import my.celium.org.util.TextUtil;
 import net.minecraft.commands.CommandSourceStack;
@@ -39,8 +40,8 @@ import net.minecraft.server.level.ServerPlayer;
 public final class PetsCommand {
     private static final Map<UUID, Long> LAST_CALL = new HashMap<>();
 
-    private static final SuggestionProvider<CommandSourceStack> PETS = (context, builder) -> {
-        ServerPlayer player = context.getSource().getPlayer();
+    private static final SuggestionProvider<CommandSourceStack> PETS = Arguments.suggest((asker, context, builder) -> {
+        ServerPlayer player = asker.player();
         if (player != null) {
             List<PetRecord> pets = PetTracker.STORE.pets(player.getUUID());
             String remaining = builder.getRemainingLowerCase();
@@ -53,7 +54,7 @@ public final class PetsCommand {
             }
         }
         return builder.buildFuture();
-    };
+    });
 
     private PetsCommand() {
     }
@@ -67,7 +68,7 @@ public final class PetsCommand {
                 .then(Commands.literal("find").then(pet().executes(PetsCommand::find)))
                 .then(Commands.literal("call").then(pet().executes(PetsCommand::call)))
                 .then(Commands.literal("name").then(pet()
-                        .then(Commands.argument("name", StringArgumentType.greedyString())
+                        .then(Commands.argument("name", Arguments.greedyString())
                                 .executes(PetsCommand::name))))
                 .then(Commands.literal("give").then(pet()
                         .then(Commands.argument("player", EntityArgument.player())
@@ -76,7 +77,7 @@ public final class PetsCommand {
     }
 
     private static com.mojang.brigadier.builder.RequiredArgumentBuilder<CommandSourceStack, String> pet() {
-        return Commands.argument("pet", StringArgumentType.string()).suggests(PETS);
+        return Commands.argument("pet", Arguments.string()).suggests(PETS);
     }
 
     /** What to type for one of {@code player}'s pets. */

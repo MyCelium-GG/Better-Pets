@@ -1,5 +1,7 @@
 package my.celium.org.betterpets.client;
 
+import my.celium.org.betterpets.compat.ClientCompat;
+import my.celium.org.betterpets.compat.CompatScreen;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -14,13 +16,9 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.gui.screens.inventory.PageButton;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.CommonComponents;
@@ -46,7 +44,7 @@ import net.minecraft.world.item.SpawnEggItem;
  * <p>All state comes from the server in {@link PetsPacket}; every click goes back as a
  * {@link PetActionPacket}.
  */
-public final class PetScreen extends Screen {
+public final class PetScreen extends CompatScreen {
     private static final Identifier HEART_EMPTY = Identifier.withDefaultNamespace("hud/heart/container");
     private static final Identifier HEART_FULL = Identifier.withDefaultNamespace("hud/heart/full");
     private static final Identifier HEART_HALF = Identifier.withDefaultNamespace("hud/heart/half");
@@ -252,7 +250,7 @@ public final class PetScreen extends Screen {
         if (!alive) {
             stopRenaming();
         }
-        nameBox.visible = renaming;
+        ClientCompat.setVisible(nameBox, renaming);
 
         boolean far = onPet && !d.near();
         boolean forgettable = onPet && (pet.dead() || !pet.loaded());
@@ -276,22 +274,22 @@ public final class PetScreen extends Screen {
                 ? Tooltip.create(Component.literal(tr("book.call.tip"))) : null);
         giveButton.active = alive && state.allowGive();
 
-        mainButton.visible = !giving;
-        findButton.visible = !giving;
-        callButton.visible = !giving;
-        giveButton.visible = !giving;
-        cancelButton.visible = giving;
+        ClientCompat.setVisible(mainButton, !giving);
+        ClientCompat.setVisible(findButton, !giving);
+        ClientCompat.setVisible(callButton, !giving);
+        ClientCompat.setVisible(giveButton, !giving);
+        ClientCompat.setVisible(cancelButton, giving);
 
-        backPage.visible = currentPage() > 0;
-        nextPage.visible = currentPage() < pageCount() - 1;
+        ClientCompat.setVisible(backPage, currentPage() > 0);
+        ClientCompat.setVisible(nextPage, currentPage() < pageCount() - 1);
         if (settingsOpen) {
             for (var child : children()) {
                 if (child instanceof net.minecraft.client.gui.components.AbstractWidget widget) {
-                    widget.visible = false;
+                    ClientCompat.setVisible(widget, false);
                 }
             }
         } else {
-            doneButton.visible = true;
+            ClientCompat.setVisible(doneButton, true);
         }
     }
 
@@ -366,7 +364,7 @@ public final class PetScreen extends Screen {
         }
         renaming = true;
         nameBox.setValue(typedName(pet));
-        nameBox.visible = true;
+        ClientCompat.setVisible(nameBox, true);
         nameBox.moveCursorToEnd(false);
         setFocused(nameBox);
         nameBox.setFocused(true);
@@ -376,7 +374,7 @@ public final class PetScreen extends Screen {
         renaming = false;
         if (nameBox != null) {
             nameBox.setFocused(false);
-            nameBox.visible = false;
+            ClientCompat.setVisible(nameBox, false);
         }
         if (getFocused() == nameBox) {
             setFocused(null);
@@ -392,11 +390,11 @@ public final class PetScreen extends Screen {
     }
 
     private void click() {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1f));
+        Minecraft.getInstance().getSoundManager().play(ClientCompat.uiSound(SoundEvents.UI_BUTTON_CLICK));
     }
 
     private void pageSound() {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1f));
+        Minecraft.getInstance().getSoundManager().play(ClientCompat.pageTurn());
     }
 
     @Override
@@ -607,7 +605,7 @@ public final class PetScreen extends Screen {
     // ================================================================ drawing
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float a) {
+    protected void extract(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float a) {
         if (BookStyle.current().winter()) {
             Winter.snowfall(gfx, width, height);
         }
@@ -615,7 +613,7 @@ public final class PetScreen extends Screen {
         if (settingsOpen) {
             // Only the closed-looking book behind the settings: its text would show through the shade.
             drawGear(gfx, mouseX, mouseY);
-            super.extractRenderState(gfx, mouseX, mouseY, a);
+            extractWidgets(gfx, mouseX, mouseY, a);
             drawSettings(gfx, mouseX, mouseY);
             drawNotice(gfx);
             return;
@@ -635,7 +633,7 @@ public final class PetScreen extends Screen {
         gfx.text(font, indicator, rightX1() - font.width(indicator), pageTop(), FADED, false);
         drawGear(gfx, mouseX, mouseY);
         drawNotice(gfx);
-        super.extractRenderState(gfx, mouseX, mouseY, a);
+        extractWidgets(gfx, mouseX, mouseY, a);
     }
 
     /** Two pages of the vanilla book; the left one mirrored so both stitchings meet at the spine. */
@@ -1096,8 +1094,7 @@ public final class PetScreen extends Screen {
             int cx = (x0 + x1) / 2;
             gfx.fill(cx - shadow, feet, cx + shadow, feet + 1, 0x30553F28);
             gfx.fill(cx - shadow + 3, feet + 1, cx + shadow - 3, feet + 2, 0x20553F28);
-            InventoryScreen.extractEntityInInventoryFollowsMouse(gfx, x0, boxTop, x1, boxBottom, size, 0f,
-                    lookX, lookY, living);
+            ClientCompat.entity(gfx, x0, boxTop, x1, boxBottom, size, lookX, lookY, living);
         } else {
             // Not loaded (far away) or gone: its egg or a skull, drawn big, with a note.
             int cx = (x0 + x1) / 2;
@@ -1156,11 +1153,11 @@ public final class PetScreen extends Screen {
         for (int i = 0; i < hearts; i++) {
             float inThis = health - i * perHeart;
             int hx = x + i * step;
-            gfx.blitSprite(RenderPipelines.GUI_TEXTURED, HEART_EMPTY, hx, y, 9, 9);
+            ClientCompat.blitSprite(gfx, HEART_EMPTY, hx, y, 9, 9);
             if (inThis >= perHeart - 0.01f) {
-                gfx.blitSprite(RenderPipelines.GUI_TEXTURED, HEART_FULL, hx, y, 9, 9);
+                ClientCompat.blitSprite(gfx, HEART_FULL, hx, y, 9, 9);
             } else if (inThis >= perHeart / 2 - 0.01f) {
-                gfx.blitSprite(RenderPipelines.GUI_TEXTURED, HEART_HALF, hx, y, 9, 9);
+                ClientCompat.blitSprite(gfx, HEART_HALF, hx, y, 9, 9);
             }
         }
         String number = PetBrain.health(pet.health(), pet.maxHealth());
@@ -1244,7 +1241,7 @@ public final class PetScreen extends Screen {
         List<Component> tip = new ArrayList<>();
         for (int i = 0; i < foods.size() && i < foodFits(); i++) {
             int tx = x0 + i * TILE;
-            gfx.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT, tx, y, TILE, TILE);
+            ClientCompat.blitSprite(gfx, SLOT, tx, y, TILE, TILE);
             ItemStack stack = stack(foods.get(i));
             gfx.item(stack, tx + 1, y + 1);
             gfx.itemDecorations(font, stack, tx + 1, y + 1);

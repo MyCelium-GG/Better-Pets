@@ -1,5 +1,6 @@
 package my.celium.org.betterpets.winter;
 
+import my.celium.org.betterpets.compat.Compat;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -190,7 +191,7 @@ public final class Winter {
         level.sendParticles(ParticleTypes.SNOWFLAKE, pet.getX(), pet.getY() + pet.getBbHeight() * 0.6, pet.getZ(),
                 count, pet.getBbWidth() * 0.6, pet.getBbHeight() * 0.3, pet.getBbWidth() * 0.6, 0.05);
         level.playSound(null, pet.getX(), pet.getY(), pet.getZ(),
-                pet instanceof Wolf ? SoundEvents.WOLF_SHAKE : SoundEvents.SNOW_BREAK, SoundSource.NEUTRAL, 0.7f, 1.1f);
+                pet instanceof Wolf ? SoundEvents.WOLF_SHAKE : Compat.snowBreak(), SoundSource.NEUTRAL, 0.7f, 1.1f);
     }
 
     // ---------------------------------------------------------------- sleeping

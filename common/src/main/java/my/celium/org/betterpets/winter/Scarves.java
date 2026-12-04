@@ -1,5 +1,6 @@
 package my.celium.org.betterpets.winter;
 
+import my.celium.org.betterpets.compat.Compat;
 import java.util.Locale;
 
 import my.celium.org.betterpets.BetterPetsMod;
@@ -85,7 +86,7 @@ public final class Scarves {
         if (old >= 0) {
             give(player, item(old));
         }
-        pet.level().playSound(null, pet.getX(), pet.getY(), pet.getZ(), SoundEvents.WOOL_PLACE, SoundSource.NEUTRAL,
+        pet.level().playSound(null, pet.getX(), pet.getY(), pet.getZ(), Compat.woolPlace(), SoundSource.NEUTRAL,
                 0.8f, 1.2f);
         Winter.lookChanged(pet);
     }
@@ -98,7 +99,7 @@ public final class Scarves {
         }
         setTag(pet, -1);
         give(player, item(old));
-        pet.level().playSound(null, pet.getX(), pet.getY(), pet.getZ(), SoundEvents.WOOL_BREAK, SoundSource.NEUTRAL,
+        pet.level().playSound(null, pet.getX(), pet.getY(), pet.getZ(), Compat.woolBreak(), SoundSource.NEUTRAL,
                 0.8f, 1.2f);
         Winter.lookChanged(pet);
         return true;
