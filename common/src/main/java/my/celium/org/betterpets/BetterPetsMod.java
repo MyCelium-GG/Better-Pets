@@ -54,7 +54,7 @@ public final class BetterPetsMod {
     /** Messages in each player's language (assets/betterpets/lang). */
     public static final ModLang LANG = ModLang.of("betterpets", BetterPetsMod.class);
 
-    public static final ModMetadata META = ModMetadata.builder(ID, "Better Pets", "1.7.0")
+    public static final ModMetadata META = ModMetadata.builder(ID, "Better Pets", "1.7.1")
             .author("MyCelium")
             .website("https://www.curseforge.com/minecraft/mc-mods/better-pets")
             .updateUrl("https://wiki.mycelium-gg.org/updates/betterpets.json")
