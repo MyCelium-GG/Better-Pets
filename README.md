@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/86b553712e6c/docs/img/banners/header.svg" alt="Better Pets" width="100%">
-</p>
+![Better Pets](docs/img/page/title.png)
 
 <p align="center">
   <a href="https://www.curseforge.com/minecraft/mc-mods/better-pets"><img src="https://img.shields.io/curseforge/dt/1752863?style=flat-square&logo=curseforge&logoColor=white&label=downloads&color=F16436" alt="CurseForge downloads"></a>
@@ -13,42 +11,111 @@
   <a href="https://github.com/MyCelium-GG/Better-Pets/blob/main/LICENSE"><img src="https://img.shields.io/github/license/MyCelium-GG/Better-Pets?style=flat-square&color=F2C14E" alt="License"></a>
 </p>
 
-<a href="https://www.curseforge.com/minecraft/mc-mods/mycel"><img src="https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/3d7178a5f964/docs/img/banners/mycel-required.svg" alt="Mycel is required: this mod needs the Mycel library to run. Install Mycel next to it, for the same Minecraft version and loader. Download it from CurseForge." width="100%"></a>
+<p align="center">
+  <a href="https://wiki.mycelium-gg.org/betterpets/"><img src="docs/img/page/b-wiki.png" alt="Wiki" height="45"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/mycel"><img src="docs/img/page/b-mycel.png" alt="Get Mycel" height="45"></a>
+</p>
 
-![About the mod](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/86b553712e6c/docs/img/banners/about-the-mod.svg)
+![A dog in a red scarf, a parrot in a Santa hat and a cat in a blue scarf by a campfire in the snow at sunset](docs/img/page/banner.png)
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/86b553712e6c/docs/img/banners/about.svg" alt="Better Pets Owning a dog, cat, parrot or horse, done right. /pets lists every pet you own and where it is - even in unloaded chunks. Find one with a glow and an on-screen arrow, call it to you, rename it without a name tag, give it to a friend. Your own sword no longer hurts your pets, a lead on your pet never snaps, and when a pet dies you get the exact spot. Shift-right-click a pet to open its page in your pet book. Install it on the server and on every client." width="100%">
+![What it does](docs/img/page/h-what.png)
 
-![The pet book](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/86b553712e6c/docs/img/banners/the-pet-book.svg)
+In vanilla Minecraft you tame a dog, tell it to sit somewhere, and a week later you have no idea where it is. Better Pets fixes that. It remembers every animal you own, shows you where each one is and how it is doing, and helps you get it back.
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/86b553712e6c/docs/img/banners/the-pet-book-box.svg" alt="Shift-right-click your pet, or use /pets menu or /betterpets menu. Every pet has its own page: its name, the pet itself, hearts, what it is doing, where it is, its scarf and the food you carry. The first page lists all your pets. Turn pages with the arrows, the arrow keys or the mouse wheel. Five covers: Winter (snow, icicles, holly and falling snow, on by default from 15 November to 15 January), " width="100%">
+It works with everything you can tame: dogs, cats, parrots, horses, donkeys, mules, llamas, camels, nautiluses and tamable animals from other mods. There is nothing to set up. Tame an animal and it is on your list. Pets you already had are added the first time you come near them.
 
-![The pet book in its Winter cover: Rex the wolf in a red scarf on the left page, his hearts, whereabouts, scarf and food on the right](https://wiki.mycelium-gg.org/betterpets/img/book-page.png?v=140)
+![Never lose a pet](docs/img/page/h-find.png)
 
-![The same page of the pet book in five covers: Winter, Midnight, Forest, Leather and Classic](https://wiki.mycelium-gg.org/betterpets/img/book-covers.png?v=140)
+Type `/pets` to see all your pets with their health, distance and direction. This works from thousands of blocks away too: for a pet in an unloaded area you see where it was last seen, and when.
 
-![Winter update](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/86b553712e6c/docs/img/banners/winter-update.svg)
+Then use `/pets find Rex`. Rex glows through walls for 30 seconds, and an arrow above your hotbar points to him and counts down the distance. If he is close enough to be loaded, `/pets call Rex` teleports him right next to you.
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/86b553712e6c/docs/img/banners/winter-update-box.svg" alt="Pet Scarf: Craft it from 3 wool and a string, dye it any colour, then right-click your own dog or cat with it. It sits around the neck and moves with the pet. Take it off from the pet book; it drops if the pet dies. Sleep on your bed: When you go to bed, your dogs come and lie down on the end of it. Dogs you told to sit stay where they are. Snowy coats: Dogs and cats out in falling snow turn white" width="100%">
+![Rex the wolf glows on a snowy hill, and above the hotbar it says Rex, arrow up, 18 m](docs/img/page/find.png)
 
-![Dogs and cats in knitted scarves, one lying at the foot of a bed](https://wiki.mycelium-gg.org/betterpets/img/winter-scarves.png)
+![The pet book](docs/img/page/h-book.png)
 
-![Christmas update](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/d8833defdc96/docs/img/banners/christmas-update.svg)
+Not a fan of commands? Sneak and right-click your pet to open the pet book. Every pet has its own page with its hearts, what it is doing, where it is and what it wears. Horses also show their speed and jump height.
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/d8833defdc96/docs/img/banners/christmas-update-box.svg" alt="Pet Santa Hat: Craft it from 2 red and 3 white wool, then right-click your own dog, cat or parrot with it. It turns with the head, stays on a parrot riding your shoulder, and drops if the pet dies. Talking parrots: A tamed parrot near someone who chats may say the end of it back in a speech bubble above its head, and brings up lines it heard later. Everyone sees the bubble." width="100%">
+From the same page you can feed your pet, rename it, tell it to sit, find it, call it, or give it to a friend. The book comes in five covers: Winter, Midnight, Forest, Leather and Classic.
 
-![A parrot, a cat and a dog in a blue scarf, all wearing Santa hats](https://wiki.mycelium-gg.org/betterpets/img/santa-hats.png)
+![The pet book open on the page of Rex the wolf](docs/img/page/book.png)
 
-![Behavior](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/86b553712e6c/docs/img/banners/behavior.svg)
+![Safe from accidents](docs/img/page/h-safe.png)
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/86b553712e6c/docs/img/banners/behavior-box.svg" alt="Every tamed animal with an owner counts as a pet: wolves, cats, parrots, horses, donkeys, mules, llamas, camels, nautiluses and modded tamables. /pets: Lists them all, one line each, with health, distance and buttons. Pets in unloaded chunks keep their last known spot (&quot;2 h ago&quot;). /pets find <pet>: Makes the pet glow for 30 s and shows an arrow with the distance above the hotbar. /pets call <pet>:" width="100%">
+Your own sword swings and arrows no longer hurt your pets. If you really mean it, sneak while you hit.
 
-![Anonymous stats](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/86b553712e6c/docs/img/banners/anonymous-stats.svg)
+Leads on your pets don't snap anymore. When a pet falls too far behind, it gets pulled along. And if a pet does die, you get a message with what happened and the exact coordinates, so you can pick up what it dropped.
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/86b553712e6c/docs/img/banners/anonymous-stats-box.svg" alt="Better Pets sends anonymous stats (pet counts, species, which features get used, and errors in its own code) to its FastStats project through Mycel. It follows Mycel's choice exactly: the one-time screen in your own game, shareStats / shareErrors in config/mycel.json on servers." width="100%">
+![Dress them up](docs/img/page/h-hats.png)
 
-![Configuration](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/86b553712e6c/docs/img/banners/configuration.svg)
+Craft a Pet Scarf from 3 wool and a string, dye it in any color and right-click your dog or cat with it. The Pet Santa Hat takes 2 red and 3 white wool and fits dogs, cats and parrots. A dog or cat can wear both at once, and you can take everything off again in the pet book.
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/86b553712e6c/docs/img/banners/configuration-table.svg" alt="Configuration table: enabled, true, Master switch.; petMenu, true, Shift-right-clicking your pet and /pets menu open the pet book.; protectFromOwner, true, Owners cannot hurt their own pets unless sneaking.; strongLeads, true, Pets on their owner's lead are pulled along instead of snapping off.; deathAlerts, true, Tell the owner where a pet died.; allowCall, true, Allow /pets call.; callCooldownSeconds, 30, Seconds be" width="100%">
+![A parrot, a cat and a dog wearing Santa hats](docs/img/page/hats.png)
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/86b553712e6c/docs/img/banners/configuration-box.svg" alt="Change them in game: the gear tab in the pet book, or /betterpets (operators)." width="100%">
+![More life at home](docs/img/page/h-life.png)
+
+When you go to bed, your dogs come over. The first one lies down on the end of your bed, the others next to it. Dogs you told to sit stay where they are.
+
+Dogs and cats slowly turn white in falling snow and shake it off once they are under a roof. Tamed parrots listen to the chat and repeat bits of it in a speech bubble.
+
+![Commands](docs/img/page/h-commands.png)
+
+- `/pets`: Lists all your pets
+- `/pets menu`: Opens the pet book
+- `/pets find Rex`: Makes Rex glow and points an arrow at him
+- `/pets call Rex`: Teleports Rex to you, if he is in a loaded area
+- `/pets name Rex Luna`: Renames Rex without a name tag, colors and gradients included
+- `/pets give Rex Steve`: Makes Steve the new owner
+- `/pets forget Rex`: Takes a dead pet off the list
+- `/betterpets`: Shows the settings. Operators can turn every feature on or off
+
+![How to install](docs/img/page/h-install.png)
+
+Put Better Pets and Mycel, the small library all our mods use, into your mods folder. On Fabric you also need Fabric API. On a server, the server and every player need both mods.
+
+- **Minecraft**: 26.1 to 26.4
+- **Loaders**: Fabric, Forge and NeoForge
+- **Java**: 25
+- **Languages**: English, German, Spanish, French, Dutch, Brazilian Portuguese, Russian, Polish, Italian, Japanese, Simplified Chinese
+
+Every command, setting and a FAQ are on the wiki.
+
+<p align="center">
+  <a href="https://wiki.mycelium-gg.org/betterpets/"><img src="docs/img/page/b-wiki.png" alt="Wiki" height="45"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/mycel"><img src="docs/img/page/b-mycel.png" alt="Get Mycel" height="45"></a>
+</p>
+
+![Settings](docs/img/page/h-settings.png)
+
+Operators change these in game: click the gear tab on top of the pet book, or use `/betterpets`. They are saved in `config/betterpets.json`.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `enabled` | `true` | Master switch. Off means no tracking, no protection, and `/pets` only says the mod is off. |
+| `petMenu` | `true` | Shift-right-clicking your pet opens the pet book. Turn it off to keep vanilla's behavior, including opening a horse's inventory. |
+| `protectFromOwner` | `true` | Owners cannot hurt their own pets, unless they sneak while attacking. |
+| `strongLeads` | `true` | A pet on its owner's lead is pulled along instead of the lead snapping. |
+| `deathAlerts` | `true` | Tell the owner where a pet died. The pet is marked dead in the list either way. |
+| `allowCall` | `true` | Allow `/pets call`. Turn it off on servers where teleporting pets feels like cheating. |
+| `callCooldownSeconds` | `30` | Seconds between two calls per player, 0 to 3600. |
+| `allowRename` | `true` | Allow `/pets name`. Off means name tags only. |
+| `allowGive` | `true` | Allow `/pets give`. |
+| `findSeconds` | `30` | How long `/pets find` makes the pet glow and shows the arrow, 5 to 300. |
+| `scarves` | `true` | Dogs and cats can wear a Pet Scarf. Off means right-clicking a pet with a scarf does nothing. |
+| `sleepOnBed` | `true` | When you go to bed, your dogs lie down on the end of it or next to it. |
+| `snowyCoats` | `true` | Dogs and cats out in falling snow turn white and shake it off under a roof. |
+| `santaHats` | `true` | Dogs, cats and parrots can wear a Pet Santa Hat. |
+| `parrotTalk` | `true` | Tamed parrots repeat bits of chat in a speech bubble. |
+| `parrotTalkChance` | `30` | Percent chance that a parrot repeats a chat message right away, 0 to 100. It may still bring it up later. |
+
+![Anonymous stats](docs/img/page/h-stats.png)
+
+Better Pets sends anonymous stats through Mycel: pet counts, species, which features get used, and errors in its own code. It follows Mycel's choice exactly. In your own game a screen asks you once. On servers it is `shareStats` and `shareErrors` in `config/mycel.json`.
+
+![More from MyCelium](docs/img/page/h-more.png)
+
+<p align="center">
+  <a href="https://www.curseforge.com/minecraft/mc-mods/essentials-gg"><img src="docs/img/page/b-essentials.png" alt="Essentials GG" height="45"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/auto-block-refiller"><img src="docs/img/page/b-refiller.png" alt="AutoBlockRefiller" height="45"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/better-librarians"><img src="docs/img/page/b-librarians.png" alt="Better Librarians" height="45"></a>
+</p>
