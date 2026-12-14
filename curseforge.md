@@ -1,8 +1,6 @@
 ![Better Pets](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/main/docs/img/page/title.png)
 
-[![Wiki](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/main/docs/img/page/b-wiki.png)](https://wiki.mycelium-gg.org/betterpets/)
-
-[![Get Mycel](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/main/docs/img/page/b-mycel.png)](https://www.curseforge.com/minecraft/mc-mods/mycel)
+[![Wiki](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/main/docs/img/page/row-wiki.png)](https://wiki.mycelium-gg.org/betterpets/)[![Get Mycel](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/main/docs/img/page/row-mycel.png)](https://www.curseforge.com/minecraft/mc-mods/mycel)
 
 ![A dog in a red scarf, a parrot in a Santa hat and a cat in a blue scarf by a campfire in the snow at sunset](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/main/docs/img/page/banner.png)
 
@@ -68,15 +66,9 @@
 
 #### Every command, setting and a FAQ are on the wiki.
 
-[![Wiki](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/main/docs/img/page/b-wiki.png)](https://wiki.mycelium-gg.org/betterpets/)
-
-[![Get Mycel](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/main/docs/img/page/b-mycel.png)](https://www.curseforge.com/minecraft/mc-mods/mycel)
+[![Wiki](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/main/docs/img/page/row-wiki.png)](https://wiki.mycelium-gg.org/betterpets/)[![Get Mycel](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/main/docs/img/page/row-mycel.png)](https://www.curseforge.com/minecraft/mc-mods/mycel)
 
 ![More from MyCelium](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/main/docs/img/page/h-more.png)
 
-[![Essentials GG](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/main/docs/img/page/b-essentials.png)](https://www.curseforge.com/minecraft/mc-mods/essentials-gg)
-
-[![AutoBlockRefiller](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/main/docs/img/page/b-refiller.png)](https://www.curseforge.com/minecraft/mc-mods/auto-block-refiller)
-
-[![Better Librarians](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/main/docs/img/page/b-librarians.png)](https://www.curseforge.com/minecraft/mc-mods/better-librarians)
+[![Essentials GG](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/main/docs/img/page/row-essentials.png)](https://www.curseforge.com/minecraft/mc-mods/essentials-gg)[![AutoBlockRefiller](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/main/docs/img/page/row-refiller.png)](https://www.curseforge.com/minecraft/mc-mods/auto-block-refiller)[![Better Librarians](https://raw.githubusercontent.com/MyCelium-GG/Better-Pets/main/docs/img/page/row-librarians.png)](https://www.curseforge.com/minecraft/mc-mods/better-librarians)
 
