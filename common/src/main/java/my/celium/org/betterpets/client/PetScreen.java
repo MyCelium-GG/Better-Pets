@@ -1199,10 +1199,14 @@ public final class PetScreen extends CompatScreen {
             }
             return;
         }
+        // With a hat next to it the swatch is narrower, and both move left if "Take off" is long.
+        int swatch = d.hat() ? 8 : 16;
+        int icons = (d.scarf() >= 0 ? swatch : 0) + (d.scarf() >= 0 && d.hat() ? 4 : 0) + (d.hat() ? 10 : 0);
+        vx = Math.min(vx, takeOffX() - 4 - icons);
         if (d.scarf() >= 0) {
-            gfx.fill(vx - 1, y - 1, vx + 17, y + 8, INK);
-            gfx.fill(vx, y, vx + 16, y + 7, 0xFF000000 | d.scarf());
-            vx += 22;
+            gfx.fill(vx - 1, y - 1, vx + swatch + 1, y + 8, INK);
+            gfx.fill(vx, y, vx + swatch, y + 7, 0xFF000000 | d.scarf());
+            vx += swatch + 4;
         }
         if (d.hat()) {
             drawHatIcon(gfx, vx, y - 1);
