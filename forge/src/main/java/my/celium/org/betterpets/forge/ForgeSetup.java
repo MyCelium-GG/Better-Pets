@@ -21,7 +21,7 @@ final class ForgeSetup {
     private ForgeSetup() {
     }
 
-    static void start() {
+    static void start(ModLoadingContext context) {
         BetterPetsMod.init();
         TickEvent.ServerTickEvent.Post.BUS.addListener(event -> BetterPetsMod.tickServer(event.server()));
         RegisterCommandsEvent.BUS.addListener(event -> {
@@ -33,7 +33,7 @@ final class ForgeSetup {
         AttackEntityEvent.BUS.addListener(
                 (AttackEntityEvent event) -> BetterPetsMod.shouldBlockAttack(event.getEntity(), event.getTarget()));
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            ModLoadingContext.get().registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
+            context.registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
                     () -> new ConfigScreenHandler.ConfigScreenFactory(
                             (Minecraft minecraft, Screen parent) -> ClientHooks.createConfigScreen(parent,
                                     BetterPetsMod.ID)));

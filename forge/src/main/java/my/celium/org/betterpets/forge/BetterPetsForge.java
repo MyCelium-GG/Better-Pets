@@ -11,7 +11,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
  */
 @Mod("betterpets")
 public final class BetterPetsForge {
-    public BetterPetsForge(@SuppressWarnings("unused") FMLJavaModLoadingContext context) {
+    public BetterPetsForge(FMLJavaModLoadingContext context) {
         if (!net.minecraftforge.fml.ModList.isLoaded("mycel")) {
             MissingMycel.logOnce();
             net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent.BUS.addListener(event -> {
@@ -22,6 +22,6 @@ public final class BetterPetsForge {
             return;
         }
         PetGate.open();
-        ForgeSetup.start();
+        ForgeSetup.start(context);
     }
 }
